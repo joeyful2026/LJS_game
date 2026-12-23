@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jump-run",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "d1_databases": [
+    // database_id는 `wrangler d1 create jump-run` 결과로 바꿔야 배포됩니다.
+    { "binding": "DB", "database_name": "jump-run", "database_id": "00000000-0000-0000-0000-000000000000" }
+  ]
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>폴짝 달리기</title>
+<meta name="description" content="스페이스바로 점프해서 장애물을 피하고 최대한 멀리 달려 보세요.">
+<meta name="theme-color" content="#8fd0f2">
+<meta property="og:title" content="폴짝 달리기">
+<meta property="og:description" content="스페이스바로 점프! 지금 1등 기록에 도전해 보세요.">
+<meta property="og:image" content="/img/og.jpg">
+<link rel="icon" href="/img/icon.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-screen="home">
+<canvas id="game" aria-label="달리기 게임 화면"></canvas>
+
+<div id="hud" aria-hidden="true">
+  <strong id="hud-distance">0m</strong>
+  <span id="hud-record"></span>
+</div>
+<button id="sound" type="button" aria-pressed="true">소리 켜짐</button>
+
+<main id="home" class="screen">
+  <section class="lead">
+    <h1>폴짝 달리기</h1>
+    <p>장애물을 넘어 최대한 멀리 달려 보세요.</p>
+    <form id="start-form" novalidate>
+      <label for="name">순위표에 올릴 이름</label>
+      <div class="row">
+        <input id="name" maxlength="10" autocomplete="nickname" placeholder="최대 10자" aria-describedby="name-error">
+        <button class="primary" type="submit">달리기</button>
+      </div>
+      <p id="name-error" role="alert"></p>
+    </form>
+    <p class="help"><kbd>스페이스바</kbd>나 화면 터치로 점프, 길게 누르면 더 높이. 새는 뛰지 말고 지나가세요</p>
+  </section>
+  <section class="board" data-board></section>
+</main>
+
+<main id="over" class="screen" hidden>
+  <section class="lead">
+    <p id="over-level"></p>
+    <h2 id="over-distance"></h2>
+    <p id="over-status" role="status"></p>
+    <div class="row">
+      <button class="primary" id="retry" type="button">다시 달리기</button>
+      <button id="save-again" type="button" hidden>기록 다시 저장</button>
+      <button id="to-home" type="button">이름 바꾸기</button>
+    </div>
+    <p class="help"><kbd>스페이스바</kbd>를 누르거나 빈 곳을 터치해도 다시 시작해요</p>
+  </section>
+  <section class="board" data-board></section>
+</main>
+
+<script type="module" src="/main.js"></script>
+</body>
+</html>
