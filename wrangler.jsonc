@@ -6,6 +6,6 @@
   "assets": { "directory": "./public", "binding": "ASSETS" },
   "d1_databases": [
     // database_id는 `wrangler d1 create jump-run` 결과로 바꿔야 배포됩니다.
-    { "binding": "DB", "database_name": "jump-run", "database_id": "00000000-0000-0000-0000-000000000000" }
+    { "binding": "DB", "database_name": "jump-run", "database_id": "6e524faa-5baf-42ba-b701-504ef8051a5d" }
   ]
 }
